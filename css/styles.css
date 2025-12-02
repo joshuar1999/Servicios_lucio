@@ -1,0 +1,329 @@
+/* ===========================
+   ESTILOS GENERALES
+=========================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    background: #f2f6fc;
+    color: #0a2a43;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* Encabezados */
+h2.subheader {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    color: #0a2a43;
+}
+
+/* ===========================
+   HEADER + MENÚ
+=========================== */
+#main-header {
+    background: #0a2a43;
+    padding: 10px 0;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+.nav-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.logo {
+    width: 120px;
+}
+
+/* Menú */
+.nav-menu {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    margin-top: 10px;
+}
+
+.nav-menu li a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.nav-menu li a:hover {
+    color: #4db8ff;
+}
+
+
+/* ===========================
+   SLIDER
+=========================== */
+/* CONTENEDOR PRINCIPAL */
+#slider {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+/* CARRUSEL */
+.slider-container {
+    display: flex;
+    width: 100%;
+    animation: slide 16s infinite linear;
+}
+
+/* CADA SLIDE DEBE MEDIR EL 100% */
+.slide {
+    min-width: 100%;
+    box-sizing: border-box;
+}
+
+/* IMÁGENES RESPONSIVAS */
+.slide img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+/* ANIMACIÓN PARA 4 IMÁGENES */
+@keyframes slide {
+    0% { transform: translateX(0); }
+    20% { transform: translateX(0); }
+
+    25% { transform: translateX(-100%); }
+    45% { transform: translateX(-100%); }
+
+    50% { transform: translateX(-200%); }
+    70% { transform: translateX(-200%); }
+
+    75% { transform: translateX(-300%); }
+    95% { transform: translateX(-300%); }
+
+    100% { transform: translateX(0); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    .slide img {
+        height: 200px;
+    }
+}
+
+
+
+/* ===========================
+   SECCIÓN NOSOTROS
+=========================== */
+#nosotros {
+    padding: 40px 0;
+}
+
+#nosotros p {
+    margin-bottom: 15px;
+    font-size: 18px;
+    line-height: 1.6;
+    text-align: justify;
+}
+
+
+/* ===========================
+   SERVICIOS (RESPONSIVO)
+=========================== */
+#servicios .container {
+    padding: 40px 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+}
+
+/* Tarjeta */
+#servicio {
+    background: #ffffff;
+    width: calc(33.33% - 25px);
+    min-width: 260px;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: justify;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+    transition: .3s;
+}
+
+#servicio:hover {
+    transform: translateY(-6px);
+}
+
+#servicio img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* Títulos */
+#servicio h3 {
+    margin: 15px 0 10px;
+    font-size: 20px;
+    color: #0a2a43;
+}
+
+
+/* ===========================
+   VIDEOS (RESPONSIVO)
+=========================== */
+#videos .container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    padding: 40px 0;
+}
+
+.video {
+    background: white;
+    width: calc(33.33% - 25px);
+    min-width: 260px;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+    text-align: center;
+}
+
+.video iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 10px;
+}
+
+.video p {
+    margin-top: 10px;
+}
+
+
+/* ===========================
+   FORMULARIO DE CONTACTO
+=========================== */
+.contacto-section {
+    padding: 40px 0;
+}
+
+.contact-form {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    font-weight: bold;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+.submit-btn {
+    width: 100%;
+    background: #0a2a43;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    background: #154a73;
+}
+
+
+/* ===========================
+   FOOTER
+=========================== */
+footer {
+    background: #0a2a43;
+    color: white;
+    text-align: center;
+    padding: 30px 0;
+    margin-top: 40px;
+}
+
+#redes {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin: 20px 0;
+}
+
+#redes img {
+    width: 35px;
+    
+}
+
+
+/* ===========================
+   MEDIA QUERIES PROFESIONALES
+=========================== */
+
+/* Tablets (2 columnas) */
+@media (max-width: 900px) {
+    #servicio,
+    .video {
+        width: calc(50% - 25px);
+    }
+
+    .nav-menu {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+/* Celulares (1 columna) */
+@media (max-width: 600px) {
+
+    .nav-container {
+        text-align: center;
+    }
+
+    #servicio,
+    .video {
+        width: 100%;
+    }
+
+    h2.subheader {
+        text-align: center;
+    }
+
+    #slider img {
+        height: 200px;
+    }
+}
+
+
