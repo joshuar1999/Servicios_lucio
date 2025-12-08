@@ -1,14 +1,14 @@
 
 
 // Nombre y versión del caché
-const CACHE_NAME = 'v8.9_cache';
+const CACHE_NAME = 'v8.18_cache';
 
 // Archivos a cachear
 const urlsToCache = [
   './',
   './index.html',
   './manifest.json',
-  './css/styles.css',
+  //'./css/styles.css',
   './js/main.js',
   './img/logoa.png'
 ];

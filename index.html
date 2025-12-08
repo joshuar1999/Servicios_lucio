@@ -11,7 +11,7 @@
   <link rel="shortcut icon" href="img/logoa.png" type="image/png">
 
   <!-- Hoja de estilos -->
-  <link rel="stylesheet" href="./css/styles.css">
+ <!-- <link rel="stylesheet" href="./css/styles.css">-->
 
   <!--  META ETIQUETAS PWA (agregadas) -->
   <meta name="theme-color" content="#0a3d62" />
@@ -29,178 +29,404 @@
 
   <!-- Archivo principal JS -->
   <script src="./js/main.js" defer></script>
+
+
+  <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+/* --- ESTILOS PARA EL CARRUSEL (ANIMACIÓN PURA CSS) --- */
+        .hero-slider { height: 60vh; }
+        .slider-container { width: 400%; animation: slide-animation 15s infinite alternate; }
+        .slide { width: 25%; flex-shrink: 0; }
+        .slide img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.5); } /* Oscurecido más fuerte */
+
+        @keyframes slide-animation {
+            0%, 20% { margin-left: 0; }
+            25%, 45% { margin-left: -100%; }
+            50%, 70% { margin-left: -200%; }
+            75%, 100% { margin-left: -300%; }
+        }
+    </style>
 </head>
-<body>
-  <!-- Header principal -->
-  <header id="main-header">
-    <nav>
-      <div class="container nav-container">
-        <!-- Logo -->
-        <a href="#inicio" class="logo-container">
-          <img src="img/logo.png" alt="logo armenta" class="logo">
-        </a>
+<body class="text-gray-800">
+ <header id="main-header" class="sticky top-0 bg-white shadow-xl z-50">
+        <nav>
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center py-3">
+                
+                <a href="#inicio" class="flex items-center space-x-2 p-1 rounded-md hover:bg-blue-50 transition duration-300">
+                    <img src="img/logo.png" alt="Logo Instalaciones Armenta" class="h-10 w-auto">
+                    <span class="text-2xl font-extrabold text-blue-700">Armenta</span>
+                </a>
 
-        <!-- Menú -->
-        <div id="menu">
-          <ul class="nav-menu">
-            <li><a href="#slider">Inicio</a></li>
-            <li><a href="#nosotros">Nosotros</a></li>
-            <li><a href="#servicios">Servicios</a></li>
-            <li><a href="#videos">Videos</a></li>
-            <li><a href="#contacto">Contacto</a></li>
-          </ul>
-        </div>
-      </div>
-    </nav>
-  </header>
+                <div id="menu" class="hidden md:block">
+                    <ul class="flex space-x-7">
+                        <li>
+                            <a href="#slider" class="py-2 text-gray-700 hover:text-blue-600 font-semibold border-b-2 border-transparent hover:border-blue-600 transition duration-300">
+                                Inicio
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#nosotros" class="py-2 text-gray-700 hover:text-blue-600 font-semibold border-b-2 border-transparent hover:border-blue-600 transition duration-300">
+                                Nosotros
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#servicios" class="py-2 text-gray-700 hover:text-blue-600 font-semibold border-b-2 border-transparent hover:border-blue-600 transition duration-300">
+                                Servicios
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#beneficios" class="py-2 text-gray-700 hover:text-blue-600 font-semibold border-b-2 border-transparent hover:border-blue-600 transition duration-300">
+                                Ventajas
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#videos" class="py-2 text-gray-700 hover:text-blue-600 font-semibold border-b-2 border-transparent hover:border-blue-600 transition duration-300">
+                                Proyectos
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#contacto" class="py-2 text-gray-700 hover:text-blue-600 font-semibold border-b-2 border-transparent hover:border-blue-600 transition duration-300">
+                                Contacto
+                            </a>
+                        </li>
+                    </ul>
+                </div>
 
-  <!-- Carrusel automático -->
-  <div id="slider">
-    <div class="slider-container">
-        <div class="slide"><img src="img/paneles.jpg"></div>
-        <div class="slide"><img src="img/puertas.jpg"></div>
-        <div class="slide"><img src="img/paneles.jpg"></div>
-        <div class="slide"><img src="img/puertas.jpg"></div>
-    </div>
-</div>
-
-
-  <!-- Sección Nosotros -->
-  <section id="nosotros">
-    <div class="container">
-      <h2 class="subheader">Sobre Nosotros</h2>
-      <p>
-        En <strong>Intalaciones Armenta</strong> somos una empresa dedicada a la instalación profesional 
-        de sistemas tecnológicos que mejoran la seguridad, conectividad y eficiencia de hogares 
-        y negocios. Contamos con un equipo especializado en la instalación de cámaras de vigilancia, 
-        redes de internet, sistemas de comunicación y equipos electrónicos de alto rendimiento.
-      </p>
-
-      <p>
-        Nuestro compromiso es ofrecer soluciones modernas, confiables y adaptadas a las necesidades 
-        de cada cliente. Nos caracteriza la puntualidad, calidad en el servicio y un soporte técnico 
-        siempre disponible. Desde la instalación más sencilla hasta proyectos avanzados, trabajamos 
-        para garantizar que cada sistema funcione de manera óptima y duradera.
-      </p>
-    </div>
-</section>
-
-<h2 class="subheader">Servicios</h2>
-  <!-- Servicios -->
-  <div id="servicios">
-        <div class="container">
+                <button id="mobile-menu-button" class="md:hidden p-2 text-gray-700 hover:text-blue-600 rounded-lg hover:bg-gray-100 transition duration-200">
+                    <svg id="icon-menu" class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                    <svg id="icon-close" class="w-7 h-7 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
             
-
-            <div id="servicio">
-                <img src="img/camaras.jpg" alt="">
-                <h3>Cámaras de Seguridad</h3>
-                <p>Instalación y mantenimiento de cámaras de vigilancia, incluyendo redes CCTV y monitoreo remoto.</p>
+            <div id="mobile-menu" class="hidden md:hidden bg-gray-50 shadow-inner pb-2">
+                <ul class="flex flex-col space-y-1 p-3">
+                    <li><a href="#slider" class="block py-2 px-3 text-gray-800 font-medium hover:bg-blue-100 hover:text-blue-700 rounded-lg transition duration-200">Inicio</a></li>
+                    <li><a href="#nosotros" class="block py-2 px-3 text-gray-800 font-medium hover:bg-blue-100 hover:text-blue-700 rounded-lg transition duration-200">Nosotros</a></li>
+                    <li><a href="#servicios" class="block py-2 px-3 text-gray-800 font-medium hover:bg-blue-100 hover:text-blue-700 rounded-lg transition duration-200">Servicios</a></li>
+                    <li><a href="#beneficios" class="block py-2 px-3 text-gray-800 font-medium hover:bg-blue-100 hover:text-blue-700 rounded-lg transition duration-200">Ventajas</a></li>
+                    <li><a href="#videos" class="block py-2 px-3 text-gray-800 font-medium hover:bg-blue-100 hover:text-blue-700 rounded-lg transition duration-200">Proyectos</a></li>
+                    <li><a href="#contacto" class="block py-2 px-3 text-gray-800 font-medium hover:bg-blue-100 hover:text-blue-700 rounded-lg transition duration-200">Contacto</a></li>
+                </ul>
             </div>
+        </nav>
+    </header>
 
-            <div id="servicio">
-                <img src="img/paneles.jpg" alt="">
-                <h3>Paneles Solares</h3>
-                <p>Instalación y mantenimiento de sistemas solares residenciales y comerciales para ahorro energético.</p>
-            </div>
+<hr/>
 
-            <div id="servicio">
-                <img src="img/puertas.jpg" alt="">
-                <h3>Puertas Eléctricas</h3>
-                <p>Instalación de puertas automáticas y sistemas de control de acceso para mayor seguridad y comodidad.</p>
-            </div>
-        </div><!--Fin container-->
-     </div><!--Fin Servicios-->
-
-<h2 class="subheader">Videos</h2>
-  <div id="videos">
-    <div class="container">
+    <section id="slider" class="hero-slider relative overflow-hidden flex items-center justify-center">
+        <div class="slider-container flex h-full">
+            <div class="slide"><img src="img/paneles.jpg" alt="Instalación de Paneles Solares"></div>
+            <div class="slide"><img src="img/puertas.jpg" alt="Instalación de Puertas Eléctricas"></div>
+            <div class="slide"><img src="img/paneles.jpg" alt="Instalación de Paneles Solares 2"></div>
+            <div class="slide"><img src="img/puertas.jpg" alt="Instalación de Puertas Eléctricas 2"></div>
+        </div>
         
-
-        <div class="video">
-            <iframe width="300" height="300"
-                src="https://www.youtube.com/embed/D1KDdUHqPUA"
-                allowfullscreen>
-            </iframe>
-            <p>
-                ¿Sabías que de todas las ofertas de trabajo que existen en el mercado laboral,
-                solo el 20% está en portales para la búsqueda de empleo?
-            </p>
+        <div class="absolute inset-0 flex items-center justify-center text-center p-4 bg-black bg-opacity-40">
+            <div class="max-w-3xl">
+                <h1 class="text-5xl md:text-6xl font-extrabold text-white mb-4 leading-tight">
+                    Soluciones Tecnológicas para tu Tranquilidad
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-100 mb-8">
+                    Seguridad, Eficiencia y Conectividad con el respaldo de Instalaciones Armenta.
+                </p>
+                <a href="#contacto" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full shadow-lg transition duration-300">
+                    ¡Cotiza tu Proyecto Ahora!
+                </a>
+            </div>
         </div>
+    </section>
 
-        <div class="video">
-            <iframe width="300" height="300"
-                src="https://www.youtube.com/embed/D1KDdUHqPUA"
-                allowfullscreen>
-            </iframe>
-            <p>
-                Topics:
-                - What is a PWA;
-                - Steps to convert a Web App into a PWA;
-                - Working with Service Workers;
-            </p>
+<hr/>
+
+    <section id="nosotros" class="py-16 md:py-24">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl md:text-4xl font-extrabold text-center mb-12">
+            Sobre <span class="text-blue-600">Instalaciones Armenta</span>
+        </h2>
+        <div class="grid md:grid-cols-2 gap-10 items-center">
+            <div class="md:order-1">
+                <p class="mb-4 text-lg text-gray-600 text-justify">
+                    En <strong>Instalaciones Armenta</strong> somos una empresa líder dedicada a la instalación profesional 
+                    de sistemas tecnológicos que mejoran la seguridad, conectividad y eficiencia de <strong>hogares 
+                    y negocios</strong>. Contamos con un equipo especializado y certificado en la instalación de cámaras 
+                    de vigilancia, redes de internet, sistemas de comunicación, energía solar y equipos electrónicos 
+                    de alto rendimiento.
+                </p>
+                <p class="mb-4 text-lg text-gray-600 text-justify">
+                    Nuestro compromiso es ofrecer <strong>soluciones modernas, confiables y adaptadas</strong> a las necesidades 
+                    específicas de cada cliente. Nos caracteriza la **puntualidad, calidad inigualable** en el servicio 
+                    y un soporte técnico siempre disponible.
+                </p>
+            </div>
+            <div class="md:order-2">
+                <img src="img/equipo.jpg" alt="Equipo de Instalaciones Armenta" class="rounded-lg shadow-xl w-full h-auto">
+            </div>
         </div>
-
-        <div class="video">
-            <iframe width="300" height="300"
-                src="https://www.youtube.com/embed/D1KDdUHqPUA"
-                allowfullscreen>
-            </iframe>
-            <p>
-                Tutorial: instalar WordPress en 10 minutos.
-            </p>
-        </div>
-
     </div>
-</div>
-
-    <!-- 📩 FORMULARIO DE CONTACTO YUKULINK -->
-<section id="contacto" class="contacto-section">
-  <div class="container">
-    <h2 class="subheader">Contáctanos</h2>
-    <p></p>
-
-    <form id="contact-form" action="#" method="POST" class="contact-form">
-      <div class="form-group">
-        <label for="nombre">Nombre Completo:</label>
-        <input type="text" id="nombre" name="nombre" placeholder="" required>
-      </div>
-
-      <div class="form-group">
-        <label for="email">Correo Electrónico:</label>
-        <input type="email" id="email" name="email" placeholder="" required>
-      </div>
-
-      <div class="form-group">
-        <label for="telefono">Teléfono:</label>
-        <input type="tel" id="telefono" name="telefono" placeholder="">
-      </div>
-
-      <div class="form-group">
-        <label for="mensaje">Mensaje / Detalles:</label>
-        <textarea id="mensaje" name="mensaje" rows="5" placeholder=""></textarea>
-      </div>
-
-      <div class="form-buttons-group">
-        <button type="submit" class="submit-btn form-btn">Enviar mensaje</button>
-      </div>
-    </form>
-  </div>
 </section>
 
+<hr/>
 
-  <!-- Footer -->
-  <footer id="contacto">
-    <div class="container">
-      <h2 class="subheader">Contacto</h2>
-      <p>Envíame un mensaje a mis redes sociales:</p>
-      <ul id="redes">
-        <a href="#"><img src="img/facebook.png" alt="Facebook"></a>
-        <a href="#"><img src="img/whatsapp.png" alt="WhatsApp"></a>
-        <a href="#"><img src="img/twitter.png" alt="Twiter"></a>
-      </ul>
-      <p>&copy; 2025 Armenta - Todos los derechos reservados</p>
-    </div>
-  </footer>
+    <section id="servicios" class="py-16 md:py-24 bg-gray-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-center mb-4">
+                Nuestros <span class="text-blue-600">Servicios</span> Clave
+            </h2>
+            
+            <p class="text-xl text-gray-500 text-center mb-12 max-w-2xl mx-auto">
+                Innovación y seguridad garantizada. Somos especialistas en hacer tu vida más cómoda y eficiente.
+            </p>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                
+                <article class="bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition duration-300 transform hover:-translate-y-1 text-center">
+                    <div class="flex items-center justify-center w-16 h-16 bg-blue-100 rounded-full mx-auto mb-4">
+                        <span class="text-3xl text-blue-600">🔒</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Cámaras de Seguridad</h3>
+                    <p class="text-gray-600 mb-4">Instalación y configuración de CCTV de alta definición. Monitoreo remoto y seguridad perimetral avanzada.</p>
+                    <a href="#contacto" class="text-blue-600 font-semibold hover:text-blue-700">Detalles &rarr;</a>
+                </article>
+
+                <article class="bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition duration-300 transform hover:-translate-y-1 text-center relative">
+                    <div class="absolute top-0 right-0 bg-red-600 text-white text-xs font-bold py-1 px-3 rounded-tr-xl rounded-bl-lg">
+                        ¡MÁS SOLICITADO!
+                    </div>
+                    <div class="flex items-center justify-center w-16 h-16 bg-blue-100 rounded-full mx-auto mb-4">
+                        <span class="text-3xl text-blue-600">⚡</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Paneles Solares</h3>
+                    <p class="text-gray-600 mb-4">Sistemas de energía solar residenciales y comerciales. Ahorra en tu factura eléctrica desde el primer día.</p>
+                    <a href="#contacto" class="text-blue-600 font-semibold hover:text-blue-700">Detalles &rarr;</a>
+                </article>
+
+                <article class="bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition duration-300 transform hover:-translate-y-1 text-center">
+                    <div class="flex items-center justify-center w-16 h-16 bg-blue-100 rounded-full mx-auto mb-4">
+                        <span class="text-3xl text-blue-600">🚪</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Puertas Eléctricas</h3>
+                    <p class="text-gray-600 mb-4">Automatización de accesos, portones y garajes. Sistemas de control de acceso y videoporteros.</p>
+                    <a href="#contacto" class="text-blue-600 font-semibold hover:text-blue-700">Detalles &rarr;</a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+<hr/>
+
+    <section id="beneficios" class="py-16 md:py-24">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-center mb-12">
+                ¿Por Qué Elegir a <span class="text-blue-600">Armenta</span>?
+            </h2>
+            <div class="grid md:grid-cols-4 gap-6 text-center">
+                
+                <div class="p-6 border-l-4 border-blue-600 bg-gray-50 rounded-md shadow-md">
+                    <h3 class="text-lg font-bold mb-2">✅ Experiencia Comprobada</h3>
+                    <p class="text-gray-600">Más de 10 años instalando sistemas de tecnología y seguridad.</p>
+                </div>
+                <div class="p-6 border-l-4 border-blue-600 bg-gray-50 rounded-md shadow-md">
+                    <h3 class="text-lg font-bold mb-2">✅ Técnicos Certificados</h3>
+                    <p class="text-gray-600">Personal altamente capacitado y actualizado en las últimas tecnologías.</p>
+                </div>
+                <div class="p-6 border-l-4 border-blue-600 bg-gray-50 rounded-md shadow-md">
+                    <h3 class="text-lg font-bold mb-2">✅ Garantía Extendida</h3>
+                    <p class="text-gray-600">Ofrecemos garantía en equipos y mano de obra en cada proyecto.</p>
+                </div>
+                <div class="p-6 border-l-4 border-blue-600 bg-gray-50 rounded-md shadow-md">
+                    <h3 class="text-lg font-bold mb-2">✅ Soporte 24/7</h3>
+                    <p class="text-gray-600">Atención y soporte técnico rápido y siempre disponible para emergencias.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<hr/>
+
+    <section id="videos" class="py-16 md:py-24 bg-gray-800">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-center text-white mb-12">
+                <span class="text-blue-600">Proyectos</span> Destacados y Guías
+            </h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                
+                <div class="bg-gray-900 rounded-lg overflow-hidden shadow-xl">
+                    <div class="aspect-w-16 aspect-h-9">
+                        <iframe class="w-full" height="300" 
+                            src="https://www.youtube.com/embed/4l7DZsGS4dg" 
+                            title="Instalación de Cámaras"
+                            frameborder="0" allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="p-4 text-gray-300 text-sm">
+                        ➡️ **Ejemplo Real:** Demostración de instalación de un sistema de 8 cámaras HD en un almacén.
+                    </p>
+                </div>
+
+                <div class="bg-gray-900 rounded-lg overflow-hidden shadow-xl">
+                    <div class="aspect-w-16 aspect-h-9">
+                        <iframe class="w-full" height="300" 
+                            src="https://www.youtube.com/embed/e3j0xUPwkJA" 
+                            title="Beneficios de Energía Solar"
+                            frameborder="0" allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="p-4 text-gray-300 text-sm">
+                        ➡️ **Guía Rápida:** Conoce los beneficios y el proceso de instalar Paneles Solares en tu hogar.
+                    </p>
+                </div>
+
+                <div class="bg-gray-900 rounded-lg overflow-hidden shadow-xl">
+                    <div class="aspect-w-16 aspect-h-9">
+                        <iframe class="w-full" height="300" 
+                            src="https://www.youtube.com/embed/h8pSsaIakCY" 
+                            title="Automatización de Acceso"
+                            frameborder="0" allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="p-4 text-gray-300 text-sm">
+                        ➡️ **Caso de Éxito:** Automatización de acceso con control remoto para un edificio residencial.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<hr/>
+
+    <section id="contacto" class="py-16 md:py-24 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-center mb-12">
+                <span class="text-blue-600">Contáctanos</span> y Cotiza
+            </h2>
+            <div class="grid md:grid-cols-3 gap-10 bg-gray-50 p-8 rounded-xl shadow-xl">
+                
+                <div class="md:col-span-1 p-4 bg-blue-600 text-white rounded-lg shadow-lg">
+                    <h3 class="text-2xl font-bold mb-4">Información de Contacto</h3>
+                    <div class="space-y-3">
+                        <p class="flex items-center space-x-2">
+                            <span>📍</span> <span>Dirección: Calle principal S/N</span>
+                        </p>
+                        <p class="flex items-center space-x-2">
+                            <span>📞</span> <span>Teléfono: 757 123 10 50</span>
+                        </p>
+                        <p class="flex items-center space-x-2">
+                            <span>📧</span> <span>Email: contacto@armenta.com</span>
+                        </p>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h4 class="text-xl font-bold mb-3">Síguenos en Redes</h4>
+                        <div class="flex space-x-3">
+                            <a href="#"><img src="img/facebook.png" alt="Facebook" class="h-8 hover:opacity-75 transition"></a>
+                            <a href="#"><img src="img/whatsapp.png" alt="WhatsApp" class="h-8 hover:opacity-75 transition"></a>
+                            <a href="#"><img src="img/twitter.png" alt="Twitter" class="h-8 hover:opacity-75 transition"></a>
+                        </div>
+                    </div>
+                </div>
+
+                <form id="contact-form" action="#" method="POST" class="md:col-span-2 space-y-4">
+                    
+                    <div class="text-center p-2 bg-green-100 text-green-700 rounded-md font-medium text-sm">
+                        ✅ ¡Te responderemos en menos de 24 horas!
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nombre" class="block text-sm font-medium text-gray-700 mb-1">Nombre Completo:</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Ej: Alberto Reyes Morales" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-600 focus:border-blue-600 transition duration-150">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Correo Electrónico:</label>
+                        <input type="email" id="email" name="email" placeholder="ejemplo@correo.com" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-600 focus:border-blue-600 transition duration-150">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telefono" class="block text-sm font-medium text-gray-700 mb-1">Teléfono:</label>
+                        <input maxlength="10" type="tel" id="telefono" name="telefono" placeholder="XXX XXX XX XX" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-600 focus:border-blue-600 transition duration-150">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mensaje" class="block text-sm font-medium text-gray-700 mb-1">Mensaje / Detalles:</label>
+                        <textarea id="mensaje" name="mensaje" rows="5" placeholder="Cuéntanos sobre tu proyecto o consulta..." class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-600 focus:border-blue-600 transition duration-150 resize-none"></textarea>
+                    </div>
+
+                    <p class="text-xs text-gray-500 text-center pt-2">
+                        Tu información está segura. Garantizamos la confidencialidad de tus datos.
+                    </p>
+
+                    <div class="form-buttons-group pt-2">
+                        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-4 rounded-lg shadow-md transition duration-300">
+                            Enviar mensaje
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+<hr/>
+
+    <footer class="bg-gray-800 text-white py-6">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-gray-400">&copy; 2025 Instalaciones Armenta - Todos los derechos reservados | <a href="#" class="text-blue-600 hover:text-blue-400 transition">Aviso de Privacidad</a></p>
+        </div>
+    </footer>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconMenu = document.getElementById('icon-menu');
+            const iconClose = document.getElementById('icon-close');
+            const navLinks = mobileMenu.querySelectorAll('a');
+
+            // 1. Funcionalidad del Botón Hamburguesa
+            if (menuButton) {
+                menuButton.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                    iconMenu.classList.toggle('hidden');
+                    iconClose.classList.toggle('hidden');
+                });
+            }
+
+            // 2. Cerrar el menú después de hacer clic en un enlace (en móvil)
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    // Solo si el menú está abierto, lo cerramos
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                        iconMenu.classList.remove('hidden');
+                        iconClose.classList.add('hidden');
+                    }
+                });
+            });
+        });
+    </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
  <!-- ✅ REGISTRO DEL SERVICE WORKER -->
 <script>
