@@ -1,7 +1,7 @@
 
 
 // Nombre y versión del caché
-const CACHE_NAME = 'v8.18_cache';
+const CACHE_NAME = 'v8.20_cache';
 
 // Archivos a cachear
 const urlsToCache = [
