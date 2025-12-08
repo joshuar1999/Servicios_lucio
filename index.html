@@ -480,8 +480,8 @@ ${mensaje}`;
         const reg = await navigator.serviceWorker.ready;
 
         // 3️⃣ Mostrar notificación tipo WhatsApp
-        reg.showNotification('Nuevo formulario de Armenta', {
-          body: `${nombre} te envio un mensaje. Revisa tu WhatsApp.`,
+        reg.showNotification('Mensaje enviado correctamente', {
+          body: `${nombre}Revisa tu WhatsApp.`,
           icon: './img/logoa.png',
           badge: './img/logoa.png',
           image: './img/logoa.png',
